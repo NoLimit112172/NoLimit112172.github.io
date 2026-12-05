@@ -3,320 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="吴贤的个人主页，介绍教育背景和多模态学习、多智能体系统、OPD 与强化学习相关的研究和项目。">
+<meta name="theme-color" content="#0b1c2c">
 <title>吴贤 Wu Xian — 个人主页</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#f4f1ea;
-    --panel:#fffaf0;
-    --panel-2:#ebe4d7;
-    --ink:#22201c;
-    --soft:#514d45;
-    --muted:#847c70;
-    --line:rgba(34,32,28,.14);
-    --cyan:#2f6f73;
-    --mint:#4b8f69;
-    --violet:#77685b;
-    --warm:#b56b34;
-    --coral:#d06f61;
-    --sky:#79a9bd;
-    --lilac:#a38fbe;
-    --body:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-    --display:"Noto Serif SC","Songti SC",serif;
-    --maxw:1120px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    min-height:100vh;
-    background:
-      radial-gradient(circle at 12% 8%, rgba(47,111,115,.12), transparent 30rem),
-      radial-gradient(circle at 88% 15%, rgba(181,107,52,.10), transparent 28rem),
-      linear-gradient(145deg,#f8f5ee 0%,#f2ede2 45%,#ebe3d6 100%);
-    color:var(--ink);
-    font-family:var(--body);
-    font-size:16px;
-    line-height:1.72;
-    -webkit-font-smoothing:antialiased;
-  }
-  body::before{
-    content:"";
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    opacity:.22;
-    background-image:
-      linear-gradient(rgba(34,32,28,.045) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(34,32,28,.045) 1px,transparent 1px);
-    background-size:34px 34px;
-    mask-image:linear-gradient(to bottom,black,transparent 78%);
-  }
-  body::after{content:"";position:fixed;z-index:-1;inset:12% 8% auto auto;width:34vw;height:34vw;max-width:520px;max-height:520px;border-radius:50%;background:radial-gradient(circle,rgba(75,143,105,.17),transparent 68%);filter:blur(20px);pointer-events:none}
-  .ambient{position:fixed;z-index:-1;pointer-events:none;filter:blur(.2px);opacity:.7}
-  .ambient.one{width:170px;height:170px;top:15%;left:3%;border:1px solid rgba(163,143,190,.24);border-radius:42% 58% 64% 36%;box-shadow:inset 0 0 0 14px rgba(163,143,190,.04);transform:rotate(24deg)}
-  .ambient.two{width:110px;height:110px;right:10%;top:48%;border:1px solid rgba(208,111,97,.24);border-radius:50%;box-shadow:0 0 0 12px rgba(208,111,97,.05),0 0 0 24px rgba(121,169,189,.05)}
-  .ambient.three{width:230px;height:80px;left:20%;bottom:5%;border-top:1px solid rgba(121,169,189,.3);border-radius:50%;transform:rotate(-12deg)}
-  .ambient.three::after{content:"";display:block;width:100%;height:100%;border-top:1px solid rgba(208,111,97,.18);border-radius:50%;transform:translateY(12px)}
-  ::selection{background:var(--cyan);color:#fffaf0}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-
-  nav{
-    position:sticky;
-    top:0;
-    z-index:50;
-    border-bottom:1px solid var(--line);
-    background:rgba(248,245,238,.82);
-    backdrop-filter:blur(14px);
-  }
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:22px}
-  .nav-progress{position:absolute;left:0;bottom:-1px;width:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--mint));transition:width .12s ease}
-  .brand{font-weight:700;letter-spacing:.02em}
-  .brand span{display:block;color:var(--muted);font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
-  .nav-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-  .nav-links a{
-    color:var(--soft);
-    font-size:14px;
-    padding:8px 14px;
-    border:1px solid transparent;
-    border-radius:999px;
-    transition:color .2s,border-color .2s,background .2s;
-  }
-  .nav-links a:hover,.nav-links a.active{
-    color:var(--cyan);
-    border-color:rgba(47,111,115,.24);
-    background:rgba(47,111,115,.08);
-  }
-  main{padding:8px 0 88px}
-  section.page{display:block;scroll-margin-top:96px;padding:36px 0;border-bottom:1px solid var(--line)}
-  section.page:last-of-type{border-bottom:none}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page-title,.page-sub,.panel,.interest-grid{animation:none;opacity:1;transform:none}}
-
-  .hero{max-width:920px;min-height:auto;padding:44px 0 56px;position:relative}
-  .hero::before{content:"";position:absolute;right:8%;top:8%;width:210px;height:210px;border-radius:50%;background:conic-gradient(from 30deg,rgba(121,169,189,.14),rgba(208,111,97,.12),rgba(163,143,190,.14),rgba(121,169,189,.14));mask:radial-gradient(circle,transparent 57%,#000 59%,#000 61%,transparent 63%,#000 65%,transparent 70%);animation:spin 26s linear infinite}
-  .hero::after{content:"01";position:absolute;right:4px;top:62px;color:rgba(47,111,115,.2);font-family:var(--display);font-size:clamp(6rem,16vw,12rem);line-height:1}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .hero > div{position:relative;z-index:1}
-  .eyebrow{display:none}
-  .intro-top{display:flex;align-items:flex-end;gap:30px;margin-bottom:34px}
-  h1{
-    font-family:var(--display);
-    font-size:clamp(1.7rem,4vw,2.15rem);
-    line-height:1.16;
-    letter-spacing:-.025em;
-    margin-bottom:0;
-  }
-  h1 span{display:block;color:var(--muted);font-family:var(--body);font-size:.28em;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-top:10px}
-  .subtitle{max-width:760px;color:var(--soft);font-size:clamp(1.08rem,2.2vw,1.34rem);line-height:1.72;margin-bottom:28px}
-  .subtitle b{color:var(--ink);font-weight:700}
-  p.body{color:var(--soft);max-width:760px;margin-bottom:16px}
-
-  .quick{display:flex;gap:14px;flex-wrap:wrap}
-  .icon-links{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
-  .icon-link{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:8px 12px;
-    border:1px solid var(--line);
-    border-radius:999px;
-    color:var(--soft);
-    background:rgba(255,250,240,.58);
-    font-size:14px;
-    transition:color .2s,border-color .2s,background .2s,transform .2s;
-  }
-  .icon-link:hover{color:var(--cyan);border-color:rgba(47,111,115,.3);background:rgba(47,111,115,.06);transform:translateY(-1px)}
-  .ico{width:16px;height:16px;display:inline-block;flex:0 0 16px;fill:currentColor}
-  .btn{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    padding:12px 18px;
-    border-radius:999px;
-    border:1px solid rgba(47,111,115,.28);
-    color:#fffaf0;
-    background:var(--cyan);
-    transition:transform .2s,background .2s,border-color .2s;
-  }
-  .btn:hover{transform:translateY(-2px);background:#285f62;border-color:rgba(47,111,115,.45)}
-  .btn.secondary{background:transparent;border-color:var(--line);color:var(--soft)}
-  .btn.secondary:hover{border-color:rgba(47,111,115,.32);color:var(--cyan);background:rgba(47,111,115,.06)}
-  .portrait-card{
-    position:relative;
-    width:190px;
-    flex:0 0 190px;
-    border:1px solid rgba(34,32,28,.14);
-    border-radius:24px;
-    padding:8px;
-    background:rgba(255,250,240,.78);
-    box-shadow:0 18px 38px rgba(68,54,32,.16);
-    overflow:hidden;
-    margin-bottom:18px;
-  }
-  .portrait{
-    position:relative;
-    border-radius:18px;
-    overflow:hidden;
-    aspect-ratio:3/4;
-    background:#efe7d9;
-  }
-  .portrait img{width:100%;height:100%;display:block;object-fit:cover;object-position:center top;background-repeat:no-repeat;transition:transform .7s ease}
-  .portrait-card::before{content:"WU XIAN";position:absolute;z-index:2;right:-26px;bottom:20px;color:var(--cyan);font-size:10px;letter-spacing:.2em;transform:rotate(-90deg)}
-  .portrait-card::after{content:"";position:absolute;left:-20px;top:-20px;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(208,111,97,.72),rgba(208,111,97,.05) 68%,transparent 70%);pointer-events:none}
-  .portrait-card:hover .portrait img{transform:scale(1.045)}
-  .page-title{font-family:var(--display);font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;letter-spacing:-.035em;margin-bottom:10px;position:relative;display:inline-block}
-  .page-title::after{content:"";display:block;width:30px;height:2px;margin-top:14px;background:var(--cyan);border-radius:9px}
-  .page-sub{color:var(--muted);margin-bottom:34px;letter-spacing:.04em}
-  .page-title,.page-sub,.panel,.interest-grid{opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
-  .page-sub{animation-delay:.08s}.panel,.interest-grid{animation-delay:.16s}
-  @media (prefers-reduced-motion:reduce){.page-title,.page-sub,.panel,.interest-grid{animation:none;opacity:1;transform:none}}
-  @keyframes rise{to{opacity:1;transform:none}}
-  .panel{
-    position:relative;
-    border:1px solid var(--line);
-    border-radius:28px;
-    background:rgba(255,250,240,.74);
-    box-shadow:0 20px 50px rgba(68,54,32,.10);
-    overflow:hidden;
-  }
-  .entry,.proj{padding:34px 36px;border-top:1px solid var(--line);transition:background .28s ease}
-  .entry:hover,.proj:hover{background:rgba(47,111,115,.035)}
-  .entry:first-child,.proj:first-child{border-top:none}
-  .entry .when,.proj .when{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-bottom:8px}
-  .badge{display:inline-flex;color:#fffaf0;background:var(--cyan);font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
-  .entry h3,.proj h3{font-family:var(--display);font-size:1.45rem;line-height:1.25;margin-bottom:8px}
-  .org{color:var(--soft);margin-bottom:12px}
-  .school-head{display:flex;align-items:center;gap:16px;margin-bottom:12px}
-  .school-head a{color:inherit}
-  .school-head a:hover{color:var(--cyan)}
-  .school-logo{width:58px;height:58px;object-fit:contain;flex:0 0 58px}
-  .school-head h3{margin-bottom:4px}
-  .school-head .org{margin-bottom:0}
-  .detail{color:var(--muted);font-size:15px}
-  .detail b{color:var(--ink)}
-  .evidence-link{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    color:var(--cyan);
-    font-weight:600;
-    border-bottom:1px solid rgba(47,111,115,.26);
-    padding-bottom:2px;
-  }
-  .evidence-link:hover{opacity:.72}
-  .course-list{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
-  .course{font-size:13px;color:var(--soft);border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:6px 12px}
-  .interest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:26px}
-  .interest{position:relative;min-height:142px;border:1px solid var(--line);border-radius:16px;padding:22px;background:rgba(255,250,240,.58);overflow:hidden;transition:transform .28s ease,background .28s ease,border-color .28s ease}
-  .interest:hover{transform:translateY(-4px);background:rgba(255,250,240,.88);border-color:rgba(47,111,115,.26)}
-  .interest b{display:block;color:var(--mint);margin-bottom:8px;font-size:1.02rem}
-  .proj p{color:var(--soft);margin-bottom:14px;max-width:850px}
-  .proj p b{color:var(--ink)}
-  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  .chip{font-size:12px;color:var(--soft);border:1px solid rgba(47,111,115,.20);background:linear-gradient(110deg,rgba(47,111,115,.08),rgba(121,169,189,.08));border-radius:999px;padding:5px 11px}
-  .metric{display:inline-flex;color:var(--warm);font-weight:700;margin:3px 0 10px}
-  .project-links{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 8px}
-  .project-link{
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-    color:var(--cyan);
-    font-size:14px;
-    font-weight:600;
-    border-bottom:1px solid rgba(47,111,115,.26);
-    padding-bottom:2px;
-  }
-  .project-link:hover{opacity:.72}
-  .project-link::after{content:"↗";font-size:16px;transition:transform .2s ease}
-  .project-link:hover::after{transform:translate(3px,-3px)}
-  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:13px}
-  .foot-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  :focus-visible{outline:2px solid var(--cyan);outline-offset:4px;border-radius:8px}
-
-  @media(max-width:840px){
-    .hero{min-height:auto}
-    .interest-grid{grid-template-columns:1fr}
-  }
-  @media(max-width:640px){
-    .wrap{padding:0 18px}
-    .hero{padding-top:30px}
-    .hero::before{width:130px;height:130px;right:3%;top:5%}
-    .hero::after{font-size:7rem;top:30px;right:0}
-    .ambient.one{width:100px;height:100px;left:-30px}.ambient.three{left:8%;width:150px}
-    .intro-top{align-items:flex-start;flex-direction:column;gap:18px}
-    .portrait-card{width:152px}
-    h1{font-size:2.3rem}
-    .nav-inner{display:block;min-height:auto;padding:15px 18px}
-    .brand{display:inline-block;margin-bottom:12px}
-    .nav-links{justify-content:flex-start;gap:6px}
-    .nav-links a{font-size:13px;padding:7px 11px}
-    main{padding:38px 0 72px}
-    .portrait-card{width:150px;margin-bottom:18px}
-    .entry,.proj{padding:22px}
-    .school-head{gap:12px}
-    .school-logo{width:52px;height:52px;flex-basis:52px}
-  }
-</style>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="ambient one" aria-hidden="true"></div>
-<div class="ambient two" aria-hidden="true"></div>
-<div class="ambient three" aria-hidden="true"></div>
-<nav>
-  <span class="nav-progress" aria-hidden="true"></span>
+<a class="skip-link" href="#main">跳到正文</a>
+<header class="site-header">
   <div class="wrap nav-inner">
-    <a href="#about" class="brand" data-nav>吴贤<span>Wu Xian</span></a>
-    <div class="nav-links">
-      <a href="#about" data-nav>主页</a>
-      <a href="#education" data-nav>教育背景</a>
-      <a href="#projects" data-nav>研究与项目</a>
-    </div>
+    <a class="brand" href="#about">吴贤 <span lang="en">Wu Xian</span></a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#about" aria-current="location">主页</a>
+      <a href="#education">教育背景</a>
+      <a href="#projects">研究与项目</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<main class="wrap">
-  <section class="page" id="about">
+<main id="main" tabindex="-1">
+  <section id="about" aria-labelledby="name">
     <div class="hero">
-      <div>
-        <div class="intro-top">
-          <aside class="portrait-card" aria-label="吴贤照片">
-            <div class="portrait">
-              <img src="avatar.jpg" alt="吴贤的照片">
-            </div>
-          </aside>
-          <h1>吴贤<span>Wu Xian</span></h1>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-role">中国科学技术大学 · 信息科学技术学院</p>
+          <h1 id="name">吴贤 <span lang="en">Wu Xian</span></h1>
+          <p class="hero-summary">2026 级在读硕士研究生，研究兴趣聚焦多模态学习、多智能体系统、OPD 与强化学习。</p>
+          <div class="hero-actions" aria-label="研究和联系方式">
+            <a class="primary" href="#projects">研究与项目 <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/NoLimit112172">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="mailto:wuxiann1212@gmail.com">发邮件</a>
+            <a href="tel:17856289160">电话</a>
+          </div>
         </div>
-        <div class="subtitle">中国科学技术大学信息科学技术学院 2026 级在读硕士研究生，研究兴趣聚焦 <b>多模态学习</b>、<b>多智能体系统</b>、<b>OPD</b> 与 <b>强化学习</b>。</div>
-        <p class="body">我关注视觉、语言与智能体决策之间的连接：如何让模型理解复杂场景，如何让多个智能体在开放环境中协同、推理与学习，以及如何把可靠的感知能力落到真实系统里。</p>
-        <p class="body">当前希望在多模态表征、智能体协作、医学影像智能分析与强化学习方向继续深入，把算法能力转化为可解释、可验证、可部署的研究原型。</p>
-        <div class="icon-links" aria-label="个人链接">
-          <a class="icon-link" href="https://github.com/NoLimit112172" target="_blank" rel="noopener">
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.62 2.29 6.69 5.47 7.78.4.08.55-.18.55-.4 0-.2-.01-.86-.01-1.56-2.01.38-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.16-.28-.15-.68-.52-.01-.53.63-.01 1.08.59 1.23.84.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.09-1.78-.21-3.64-.91-3.64-4.03 0-.89.31-1.62.82-2.19-.08-.21-.36-1.04.08-2.16 0 0 .67-.22 2.2.84A7.4 7.4 0 0 1 8 3.99c.68 0 1.36.09 2 .27 1.53-1.06 2.2-.84 2.2-.84.44 1.12.16 1.95.08 2.16.51.57.82 1.3.82 2.19 0 3.13-1.87 3.82-3.65 4.03.29.26.54.75.54 1.52 0 1.1-.01 1.98-.01 2.26 0 .22.15.48.55.4A8.13 8.13 0 0 0 16 8.2C16 3.67 12.42 0 8 0Z"/></svg>
-            GitHub
-          </a>
-          <a class="icon-link" href="mailto:wuxiann1212@gmail.com">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-.4 4.25-7.07 5.3a.9.9 0 0 1-1.06 0L4.4 8.25V6.8l7.6 5.7 7.6-5.7v1.45Z"/></svg>
-            Gmail
-          </a>
-          <a class="icon-link" href="tel:17856289160">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.11.37 2.3.56 3.58.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.28.19 2.47.56 3.58a1 1 0 0 1-.25 1.01l-2.19 2.2Z"/></svg>
-            电话
-          </a>
+        <figure class="portrait">
+          <img src="avatar.jpg" alt="吴贤的照片" fetchpriority="high">
+        </figure>
+      </div>
+    </div>
+    <div class="section">
+      <div class="wrap section-grid">
+        <div>
+          <h2 class="section-title">关于我</h2>
         </div>
-        <div class="quick">
-          <a class="btn" href="#projects" data-nav>查看研究与项目</a>
-          <a class="btn secondary" href="mailto:wuxiann1212@gmail.com">发邮件</a>
+        <div class="about-copy">
+          <p>我关注视觉、语言与智能体决策之间的连接：如何让模型理解复杂场景，如何让多个智能体在开放环境中协同、推理与学习，以及如何把可靠的感知能力落到真实系统里。</p>
+          <p>当前希望在多模态表征、智能体协作、医学影像智能分析与强化学习方向继续深入，把算法能力转化为可解释、可验证、可部署的研究原型。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="page" id="education">
-    <div class="page-title">教育背景</div>
-    <div class="page-sub">Education & Language Ability</div>
-    <div class="panel">
+  <section class="section" id="education" aria-labelledby="education-title">
+    <div class="wrap section-grid">
+      <div>
+        <h2 class="section-title" id="education-title">教育背景</h2>
+      </div>
+      <div class="education-list">
       <div class="entry">
         <div class="when">2026.09 — 2029.06 <span class="badge">在读</span></div>
         <div class="school-head">
@@ -353,23 +99,22 @@
         </div>
       </div>
       <div class="entry">
-        <div class="when">Language Ability</div>
         <h3>英语能力</h3>
-        <div class="org">College English Test</div>
         <div class="detail">CET4 <b>472</b> · CET6 <b>469</b>，具备英文论文阅读、技术文档检索与信息整理能力。</div>
+      </div>
       </div>
     </div>
   </section>
 
-  <section class="page" id="projects">
-    <div class="page-title">研究与项目</div>
-    <div class="page-sub">Research Interests & Projects</div>
-    <div class="interest-grid">
+  <section class="section work" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 class="section-title" id="projects-title">研究与项目</h2>
+      <div class="interest-grid">
       <div class="interest"><b>多模态学习</b><span>关注视觉-语言对齐、跨模态表征、医学影像与语义信息融合。</span></div>
       <div class="interest"><b>多智能体系统</b><span>关注智能体协作、任务分解、通信机制与开放环境下的策略学习。</span></div>
       <div class="interest"><b>OPD / RL</b><span>关注强化学习、序贯决策、策略优化与可验证的智能决策流程。</span></div>
-    </div>
-    <div class="panel">
+      </div>
+      <div class="project-grid">
       <div class="proj">
         <div class="when">2025.12 — 2026.06 <span class="badge">本科毕业设计</span></div>
         <h3>基于深度学习的视网膜 OCT 图像智能分割系统</h3>
@@ -377,8 +122,7 @@
         <p>完成数据预处理、模型训练、指标评估与桌面端推理可视化，基于 <b>Dice、IoU</b> 等指标评估分割效果，并通过 Tkinter 实现一键推理、掩膜叠加和结果展示。</p>
         <div class="project-links">
           <a class="project-link" href="https://github.com/NoLimit112172/OCT-Retinal-Fluid-Segmentation" target="_blank" rel="noopener">
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.62 2.29 6.69 5.47 7.78.4.08.55-.18.55-.4 0-.2-.01-.86-.01-1.56-2.01.38-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.16-.28-.15-.68-.52-.01-.53.63-.01 1.08.59 1.23.84.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.09-1.78-.21-3.64-.91-3.64-4.03 0-.89.31-1.62.82-2.19-.08-.21-.36-1.04.08-2.16 0 0 .67-.22 2.2.84A7.4 7.4 0 0 1 8 3.99c.68 0 1.36.09 2 .27 1.53-1.06 2.2-.84 2.2-.84.44 1.12.16 1.95.08 2.16.51.57.82 1.3.82 2.19 0 3.13-1.87 3.82-3.65 4.03.29.26.54.75.54 1.52 0 1.1-.01 1.98-.01 2.26 0 .22.15.48.55.4A8.13 8.13 0 0 0 16 8.2C16 3.67 12.42 0 8 0Z"/></svg>
-            代码：OCT-Retinal-Fluid-Segmentation
+            查看 OCT 分割代码 ↗
           </a>
         </div>
         <div class="stack"><span class="chip">PyTorch</span><span class="chip">U-Net</span><span class="chip">Attention U-Net</span><span class="chip">Medical AI</span><span class="chip">Segmentation</span></div>
@@ -394,47 +138,53 @@
       <div class="proj">
         <div class="when">2026.06 — 至今 <span class="badge">研究整理</span></div>
         <h3>OPD Literature Atlas：OPD 系列论文精读与方法图谱</h3>
-        <p>围绕 OPD 及相关强化学习/智能体决策论文，搭建持续更新的文献精读网站，用统一框架整理论文的核心问题、方法机制、训练流程、实验结论、局限与论文之间的关系。</p>
+        <p>围绕 OPD 及相关强化学习/智能体决策论文，搭建文献精读图谱，用统一框架整理论文的核心问题、方法机制、训练流程、实验结论、局限与论文之间的关系。</p>
         <p>项目支持按标题、缩写、机制与关键词即时搜索，按研究类别筛选，并用研究轴组织方法谱系；同时自动生成横向比较表，方便后续组会汇报、方向梳理与选题积累。</p>
-        <div class="project-links">
-          <a class="project-link" href="https://github.com/NoLimit112172/opd-literature-atlas" target="_blank" rel="noopener">
-            <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.67 0 8.2c0 3.62 2.29 6.69 5.47 7.78.4.08.55-.18.55-.4 0-.2-.01-.86-.01-1.56-2.01.38-2.53-.5-2.69-.96-.09-.24-.48-.96-.82-1.16-.28-.15-.68-.52-.01-.53.63-.01 1.08.59 1.23.84.72 1.24 1.87.89 2.33.68.07-.53.28-.89.51-1.09-1.78-.21-3.64-.91-3.64-4.03 0-.89.31-1.62.82-2.19-.08-.21-.36-1.04.08-2.16 0 0 .67-.22 2.2.84A7.4 7.4 0 0 1 8 3.99c.68 0 1.36.09 2 .27 1.53-1.06 2.2-.84 2.2-.84.44 1.12.16 1.95.08 2.16.51.57.82 1.3.82 2.19 0 3.13-1.87 3.82-3.65 4.03.29.26.54.75.54 1.52 0 1.1-.01 1.98-.01 2.26 0 .22.15.48.55.4A8.13 8.13 0 0 0 16 8.2C16 3.67 12.42 0 8 0Z"/></svg>
-            代码：opd-literature-atlas
-          </a>
-          <a class="project-link" href="https://nolimit112172.github.io/opd-literature-atlas/" target="_blank" rel="noopener">在线图谱</a>
-        </div>
         <div class="stack"><span class="chip">OPD</span><span class="chip">Reinforcement Learning</span><span class="chip">Multi-Agent</span><span class="chip">Literature Review</span><span class="chip">Research Atlas</span></div>
+      </div>
       </div>
     </div>
   </section>
-
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="wrap foot-inner">
     <span>© 2026 吴贤 Wu Xian</span>
-    <span>Multimodal AI · Multi-Agent Systems · Reinforcement Learning</span>
+    <a href="#about">返回顶部 <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
-
 <script>
-  const links=document.querySelectorAll("[data-nav]");
-  const sections=[...document.querySelectorAll("main section.page")];
-  const progress=document.querySelector(".nav-progress");
-  function updateProgress(){
-    const max=document.documentElement.scrollHeight-window.innerHeight;
-    progress.style.width=`${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
-  }
-  function spy(){
-    let current=sections[0]?.id || "about";
-    sections.forEach(sec=>{if(sec.getBoundingClientRect().top < 140) current=sec.id;});
-    links.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+current));
-  }
-  window.addEventListener("scroll",()=>{spy();updateProgress()},{passive:true});
-  spy();
-  updateProgress();
-  window.addEventListener("resize",updateProgress);
+  const header = document.querySelector(".site-header");
+  const links = [...document.querySelectorAll(".nav-links a")];
+  const sections = links.map(link => document.querySelector(link.hash));
+  let frame = 0;
 
+  function highlightSection() {
+    const threshold = header.offsetHeight + 34;
+    const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+    const activeSection = atBottom ? sections.at(-1) : sections.reduce(
+      (active, section) => section.getBoundingClientRect().top <= threshold ? section : active,
+      sections[0]
+    );
+
+    for (const link of links) {
+      if (link.hash === "#" + activeSection.id) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
+    frame = 0;
+  }
+
+  function scheduleHighlight() {
+    if (!frame) frame = requestAnimationFrame(highlightSection);
+  }
+
+  addEventListener("scroll", scheduleHighlight, { passive: true });
+  addEventListener("resize", scheduleHighlight);
+  addEventListener("pageshow", scheduleHighlight);
+  highlightSection();
 </script>
 </body>
 </html>
