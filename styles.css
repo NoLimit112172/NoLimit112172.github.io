@@ -427,23 +427,110 @@ img { display: block; max-width: 100%; }
   font-variant-numeric: tabular-nums;
 }
 
-.education-timeline__row { padding: 18px 0 16px; border-bottom: 1px solid var(--accent-rule); }
-.education-timeline__bar { height: 14px; border-radius: 1px; background: var(--accent); }
+.education-timeline__year, .education-timeline__bar-button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.education-timeline__year {
+  position: relative;
+  min-height: 44px;
+  text-align: start;
+}
+
+.education-timeline__year[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.education-timeline__year[aria-pressed="true"]::after {
+  position: absolute;
+  inset: auto auto -8px 0;
+  width: 28px;
+  height: 3px;
+  background: currentColor;
+  content: "";
+}
+
+.education-timeline__status {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.education-timeline__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+  align-items: start;
+  gap: 8px 24px;
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--accent-rule);
+}
+
+.education-timeline__lane {
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+.education-timeline__track[data-year-selected] .education-timeline__lane::before {
+  position: absolute;
+  inset: 0 auto 0 var(--year-position);
+  border-inline-start: 1px dashed var(--accent);
+  opacity: .65;
+  pointer-events: none;
+  content: "";
+}
+
+.education-timeline__bar {
+  display: grid;
+  align-items: center;
+}
+
+.education-timeline__bar::before {
+  grid-area: 1 / 1;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--period-fill, var(--accent));
+  pointer-events: none;
+  content: "";
+}
 
 .education-timeline__bar--current {
   width: calc(100% * 2 / 6);
   margin-inline-start: calc(100% * 4 / 6);
-  background: linear-gradient(90deg, var(--accent) 55%, transparent);
+  --period-fill: linear-gradient(90deg, var(--accent) 55%, transparent);
 }
 
 .education-timeline__bar--past { width: calc(100% * 4 / 6); }
+
+.education-timeline__bar-button {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 3px;
+}
+
+.education-timeline__row:is([data-highlighted], :focus-within, :has(details[open])) .education-timeline__bar::before {
+  height: 20px;
+}
+
+.education-timeline__row[data-highlighted] h3 a { color: var(--accent); }
+
+.education-timeline :is(button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
 
 .education-timeline__school {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   align-items: center;
   gap: 14px;
-  margin-top: 12px;
 }
 
 .education-timeline__logo {
@@ -470,6 +557,54 @@ img { display: block; max-width: 100%; }
 .education-timeline__row h3 a:hover { color: var(--accent); text-decoration: underline; }
 .education-timeline__row p { color: var(--muted); font-size: 15px; }
 .education-timeline__years { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.education-timeline__details { min-width: 0; }
+
+.education-timeline__details summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  min-height: 44px;
+  padding-inline: 11px;
+  border: 1px solid var(--accent-rule);
+  border-radius: 3px;
+  color: var(--accent);
+  font-size: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.education-timeline__details summary::-webkit-details-marker { display: none; }
+
+.education-timeline__details summary::after {
+  width: 7px;
+  height: 7px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+
+.education-timeline__details[open] summary::after { transform: translateY(3px) rotate(225deg); }
+.education-timeline__details-body { padding-block: 8px 2px; overflow-wrap: anywhere; }
+.education-timeline__details-body .accent-link { display: inline-block; padding-block: 8px; font-size: 14px; }
+
+@media (hover: hover) {
+  .education-timeline__year:hover { color: var(--accent); }
+  .education-timeline__row:hover .education-timeline__bar::before { height: 20px; }
+  .education-timeline__details summary:hover { border-color: var(--accent); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .education-timeline__bar::before { transition: height .18s ease; }
+}
+
+@media (max-width: 540px) {
+  .education-timeline__row { grid-template-columns: minmax(0, 1fr); }
+  .education-timeline__details { margin-inline-start: 58px; }
+}
 
 /* ---------- 页脚 ---------- */
 
