@@ -390,6 +390,15 @@ img { display: block; max-width: 100%; }
   background: #fff;
 }
 
+.education-timeline__logo-link {
+  display: block;
+  border-radius: 50%;
+}
+
+.education-timeline__logo-link:hover .education-timeline__logo {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
 .education-timeline__row h3 { font-size: 19px; }
 .education-timeline__row h3 a { text-decoration: none; }
 .education-timeline__row h3 a:hover { color: var(--accent); text-decoration: underline; }
