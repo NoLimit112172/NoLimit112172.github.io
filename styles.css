@@ -372,7 +372,25 @@ img { display: block; max-width: 100%; }
 }
 
 .education-timeline__bar--past { width: calc(100% * 4 / 6); }
-.education-timeline__row h3 { margin-top: 10px; font-size: 19px; }
+
+.education-timeline__school {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.education-timeline__logo {
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+}
+
+.education-timeline__row h3 { font-size: 19px; }
 .education-timeline__row h3 a { text-decoration: none; }
 .education-timeline__row h3 a:hover { color: var(--accent); text-decoration: underline; }
 .education-timeline__row p { color: var(--muted); font-size: 15px; }
