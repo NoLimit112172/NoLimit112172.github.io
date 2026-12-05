@@ -3,201 +3,161 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="吴贤的个人主页。研究兴趣包括多模态学习、多智能体系统、OPD 与强化学习。">
-  <meta name="theme-color" content="#f7f4eb">
+  <meta name="description" content="吴贤的个人主页，介绍多模态学习、多智能体系统、OPD 与强化学习相关的研究方向、项目与教育经历。">
+  <meta name="theme-color" content="#f2ebfa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#292033" media="(prefers-color-scheme: dark)">
   <title>吴贤 Wu Xian — 个人主页</title>
   <link rel="icon" href="avatar.jpg" type="image/jpeg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@800&amp;text=%E5%90%B4%E8%B4%A4&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header">
-    <div class="wrap nav-inner">
-      <a class="brand" href="#about" lang="en" aria-label="Wu Xian · 主页">Wu Xian<span aria-hidden="true">.</span></a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#about" aria-current="location">主页</a>
-        <a href="#projects">研究与项目</a>
-        <a href="#education">教育背景</a>
-      </nav>
-      <a class="header-contact" href="#contact">联系 <span aria-hidden="true">↘</span></a>
+  <header class="wrap site-header" id="about">
+    <div class="identity">
+      <img class="portrait" src="avatar.jpg" alt="吴贤的照片" width="60" height="72">
+      <div>
+        <p class="identity-name">吴贤 <span lang="en">Wu Xian</span></p>
+        <p class="identity-affiliation">中国科学技术大学 · 电子与通信工程<span class="unbroken">硕士研究生</span></p>
+      </div>
     </div>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#projects">项目</a>
+      <a href="#education">教育</a>
+      <a href="https://github.com/NoLimit112172">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
 
   <main id="main" tabindex="-1">
-    <section class="wrap hero" id="about" aria-labelledby="name">
-      <div class="hero-copy">
-        <p class="hero-role"><span>中国科学技术大学</span><span class="hero-status">2026 级硕士研究生</span></p>
-        <h1 id="name">吴贤<span lang="en">Wu Xian</span></h1>
-        <p class="hero-intro">我关注视觉、语言与智能体决策如何在复杂场景中协同。</p>
-        <div class="hero-actions">
-          <a class="primary-link" href="#projects">查看项目 <span aria-hidden="true">↓</span></a>
-          <a class="text-link" href="https://github.com/NoLimit112172">GitHub <span aria-hidden="true">↗</span></a>
-        </div>
+    <div class="wrap intro">
+      <h1>研究多模态学习与<span class="unbroken">多智能体系统</span>，<span class="unbroken">并关注</span> OPD 与强化学习。</h1>
+      <p>2026 级硕士研究生，本科毕业于合肥工业大学电子信息工程专业。</p>
+    </div>
+
+    <section class="research" id="research" aria-label="研究方向图谱">
+      <div class="wrap research-grid">
+        <article class="research-topic">
+          <div class="research-graphic" aria-hidden="true">
+            <div class="modal-plane"></div>
+            <div class="modal-plane"></div>
+            <div class="modal-plane"></div>
+          </div>
+          <h2>多模态学习</h2>
+          <div class="research-translation" lang="en">Multimodal learning</div>
+          <p>让模型同时利用来自不同来源、不同形式的信息。</p>
+        </article>
+        <article class="research-topic">
+          <div class="research-graphic" aria-hidden="true">
+            <div class="agent-graph">
+              <span class="agent-edge agent-edge--top"></span>
+              <span class="agent-edge agent-edge--left"></span>
+              <span class="agent-edge agent-edge--right"></span>
+              <span class="agent-node agent-node--left"></span>
+              <span class="agent-node agent-node--right"></span>
+              <span class="agent-node agent-node--bottom"></span>
+            </div>
+          </div>
+          <h2>多智能体系统</h2>
+          <div class="research-translation" lang="en">Multi-agent systems</div>
+          <p>多个智能体之间的分工、交互与协作。</p>
+        </article>
+        <article class="research-topic">
+          <div class="research-graphic" aria-hidden="true">
+            <div class="policy-loop">
+              <span class="policy-orbit"></span>
+              <span class="policy-label">OPD<br>RL</span>
+            </div>
+          </div>
+          <h2>OPD 与强化学习</h2>
+          <div class="research-translation" lang="en">OPD · Reinforcement learning</div>
+          <p>智能体在与环境的反馈回路中改进策略。</p>
+          <div class="research-related">相关：<a href="#opd">OPD 文献精读与方法图谱</a></div>
+        </article>
       </div>
-      <figure class="portrait">
-        <div class="portrait-mat">
-          <img src="avatar.jpg" alt="吴贤的照片" fetchpriority="high">
-        </div>
-      </figure>
     </section>
 
-    <section class="wrap section" id="projects" aria-labelledby="projects-title">
-      <header class="section-heading">
-        <h2 id="projects-title">研究与项目</h2>
-        <p>从多模态表征和医学影像分析，到智能体协作与强化学习，我希望把算法做成可解释、可验证、可部署的研究原型。</p>
-      </header>
-
-      <article class="featured-project">
-        <div class="feature-copy">
-          <p class="project-meta">本科毕业设计 <span>2025.12 — 2026.06</span></p>
+    <section class="wrap projects" id="projects" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">项目</h2>
+      <article class="project">
+        <div>
           <h3>视网膜 OCT 积液分割</h3>
-          <p>完成 OCT 数据预处理与模型训练，用 Dice 和 IoU 比较 U-Net、Attention U-Net 等模型，并在桌面端实现一键推理与掩膜叠加。</p>
-          <a class="text-link" href="https://github.com/NoLimit112172/OCT-Retinal-Fluid-Segmentation">查看源代码 <span aria-hidden="true">↗</span></a>
+          <p class="project-kind">医学图像分割</p>
         </div>
-        <figure class="results">
-          <figcaption>
-            <strong>模型对比</strong>
-            <span>同一测试集 · 整图 Dice（节选）</span>
-          </figcaption>
-          <dl class="scores">
-            <div class="score best">
-              <dt>nnU-Net + SDA/SASC</dt>
-              <dd><span class="score-bar" style="--score: 90.16%" aria-hidden="true"></span><span>0.9016</span></dd>
+        <div>
+          <p>在视网膜 OCT 图像上比较 U-Net 系列模型的积液分割效果，并通过桌面端程序展示分割掩膜。</p>
+          <figure class="oct-diagram" aria-label="OCT 积液与掩膜示意图">
+            <div aria-hidden="true">
+              <span class="retina-layer retina-layer--one"></span>
+              <span class="retina-layer retina-layer--two"></span>
+              <span class="retina-layer retina-layer--three"></span>
+              <span class="retina-layer retina-layer--four"></span>
+              <span class="retina-layer retina-layer--five"></span>
+              <span class="retina-fluid retina-fluid--one"></span>
+              <span class="retina-fluid retina-fluid--two"></span>
+              <span class="retina-fluid retina-fluid--three"></span>
             </div>
-            <div class="score">
-              <dt>nnU-Net Base</dt>
-              <dd><span class="score-bar" style="--score: 87.12%" aria-hidden="true"></span><span>0.8712</span></dd>
-            </div>
-            <div class="score">
-              <dt>U-Net</dt>
-              <dd><span class="score-bar" style="--score: 86.56%" aria-hidden="true"></span><span>0.8656</span></dd>
-            </div>
-            <div class="score">
-              <dt>Attention U-Net</dt>
-              <dd><span class="score-bar" style="--score: 86.10%" aria-hidden="true"></span><span>0.8610</span></dd>
-            </div>
-          </dl>
-          <div class="results-bottom">
-            <span>Dice 范围 0–1，越高越好</span>
-            <a href="https://github.com/NoLimit112172/OCT-Retinal-Fluid-Segmentation#实验结果">完整结果 <span aria-hidden="true">↗</span></a>
-          </div>
-        </figure>
+            <figcaption>示意图，非模型输出</figcaption>
+          </figure>
+        </div>
+        <div>
+          <ul class="project-tags"><li>U-Net 系列</li><li>OCT</li><li>桌面端展示</li></ul>
+          <a class="accent-link" href="https://github.com/NoLimit112172/OCT-Retinal-Fluid-Segmentation">查看源码 <span aria-hidden="true">↗</span></a>
+          <a class="accent-link" href="https://github.com/NoLimit112172/OCT-Retinal-Fluid-Segmentation#实验结果">实验结果 <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
-
-      <div class="project-index">
-        <article>
-          <p class="project-meta">2025.02 — 2025.04</p>
+      <article class="project">
+        <div>
           <h3>人脸识别远程打卡系统</h3>
-          <p>前端使用 PyQt5 与 OpenCV 处理视频，后端通过 Socket 通信与 openGauss 管理记录。比较 EigenFace（PCA）与 CosFace 中的 LMCL，LFW 测试集准确率为 95.70%。</p>
-        </article>
-        <article>
-          <p class="project-meta">研究整理 <span>2026.06 — 至今</span></p>
+          <p class="project-kind">应用系统</p>
+        </div>
+        <p>用人脸识别完成远程打卡：界面基于 PyQt5，图像处理使用 OpenCV，数据存储在 openGauss。</p>
+        <ul class="project-tags"><li>PyQt5</li><li>OpenCV</li><li>openGauss</li></ul>
+      </article>
+      <article class="project" id="opd">
+        <div>
           <h3>OPD 文献精读与方法图谱</h3>
-          <p>用统一框架整理 OPD 与强化学习论文的方法、实验和局限，按研究主题梳理方法谱系，支持关键词搜索、类别筛选与横向比较。</p>
-        </article>
-      </div>
-
-      <dl class="research-index" aria-label="研究方向">
-        <div>
-          <dt>多模态学习</dt>
-          <dd>视觉与语言对齐、跨模态表征，以及医学影像与语义信息融合。</dd>
+          <p class="project-kind">文献研究</p>
         </div>
-        <div>
-          <dt>多智能体系统</dt>
-          <dd>开放环境中的智能体协作、任务分解、通信与策略学习。</dd>
-        </div>
-        <div>
-          <dt>OPD 与强化学习</dt>
-          <dd>序贯决策、策略优化与可验证的决策流程。</dd>
-        </div>
-      </dl>
+        <p>精读 OPD 相关文献，并把各方法之间的关系整理成方法图谱。</p>
+        <ul class="project-tags"><li>OPD</li><li>强化学习</li></ul>
+      </article>
     </section>
 
-    <section class="wrap section education" id="education" aria-labelledby="education-title">
-      <header class="section-heading">
-        <h2 id="education-title">教育背景</h2>
-      </header>
-      <div class="education-list">
-        <article class="education-entry">
-          <p class="entry-period">2026.09 — 2029.06 <span>在读</span></p>
-          <img src="ustc-logo.png" alt="" width="52" height="52" loading="lazy">
-          <div>
+    <section class="education-timeline" id="education" aria-labelledby="education-heading">
+      <div class="wrap">
+        <h2 id="education-heading">教育</h2>
+        <div class="education-timeline__track">
+          <div class="education-timeline__scale" aria-hidden="true">
+            <span>2022</span>
+            <span>2023</span>
+            <span>2024</span>
+            <span>2025</span>
+            <span>2026</span>
+            <span>2027</span>
+          </div>
+          <div class="education-timeline__row">
+            <div class="education-timeline__bar education-timeline__bar--current" aria-hidden="true"></div>
             <h3><a href="https://www.ustc.edu.cn/">中国科学技术大学</a></h3>
-            <p>硕士 · 电子与通信工程</p>
-            <p class="entry-detail">
-              <a href="https://sist.ustc.edu.cn/">信息科学技术学院</a> ·
-              <a href="https://eeis.ustc.edu.cn/">电子工程与信息科学系</a>
-            </p>
+            <p>电子与通信工程 · 硕士研究生 · <span class="education-timeline__years">2026 起，在读</span></p>
           </div>
-        </article>
-        <article class="education-entry">
-          <p class="entry-period">2022.09 — 2026.06</p>
-          <img src="hfut-logo.png" alt="" width="52" height="52" loading="lazy">
-          <div>
+          <div class="education-timeline__row">
+            <div class="education-timeline__bar education-timeline__bar--past" aria-hidden="true"></div>
             <h3><a href="https://www.hfut.edu.cn/">合肥工业大学</a></h3>
-            <p>本科 · 电子信息工程 · <a href="https://ci.hfut.edu.cn/">计算机与信息学院</a></p>
-            <p class="entry-detail">主要课程包括信号处理、机器学习、计算机视觉、嵌入式系统与数理基础。</p>
+            <p>电子信息工程 · 本科 · <span class="education-timeline__years">2022–2026</span></p>
           </div>
-        </article>
-        <div class="education-language">
-          <h3>英语能力</h3>
-          <p>CET4 472 · CET6 469</p>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer" id="contact">
-    <div class="wrap footer-content">
-      <div class="footer-top">
-        <h2>联系</h2>
-        <div class="footer-links">
-          <a href="mailto:wuxiann1212@gmail.com">邮箱 <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/NoLimit112172">GitHub <span aria-hidden="true">↗</span></a>
-          <a href="tel:17856289160">电话 <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 吴贤 Wu Xian</span>
-        <a href="#about">返回顶部 <span aria-hidden="true">↑</span></a>
-      </div>
+    <div class="wrap">
+      <span>吴贤 <span lang="en">Wu Xian</span></span>
+      <nav aria-label="联系方式">
+        <a href="https://github.com/NoLimit112172">GitHub</a>
+        <a href="mailto:wuxiann1212@gmail.com">邮箱</a>
+        <a href="tel:17856289160">电话</a>
+      </nav>
     </div>
   </footer>
-  <script>
-    const header = document.querySelector(".site-header");
-    const links = [...document.querySelectorAll(".nav-links a")];
-    const sections = links.map(link => document.querySelector(link.hash));
-    let frame = 0;
-
-    function highlightSection() {
-      const threshold = header.offsetHeight + 36;
-      const atBottom = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
-      const activeSection = atBottom ? sections.at(-1) : sections.reduce(
-        (active, section) => section.getBoundingClientRect().top <= threshold ? section : active,
-        sections[0]
-      );
-
-      for (const link of links) {
-        if (link.hash === "#" + activeSection.id) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      }
-      frame = 0;
-    }
-
-    function scheduleHighlight() {
-      if (!frame) frame = requestAnimationFrame(highlightSection);
-    }
-
-    addEventListener("scroll", scheduleHighlight, { passive: true });
-    addEventListener("resize", scheduleHighlight);
-    addEventListener("pageshow", scheduleHighlight);
-    highlightSection();
-  </script>
 </body>
 </html>
