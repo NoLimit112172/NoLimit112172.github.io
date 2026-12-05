@@ -11,7 +11,7 @@ layout: null
   <meta name="theme-color" content="#292033" media="(prefers-color-scheme: dark)">
   <title>吴贤 Wu Xian — 个人主页</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -35,7 +35,11 @@ layout: null
   <main id="main" tabindex="-1">
     <div class="wrap intro">
       <h1><span class="phrase">让模型读懂多种模态，</span><span class="phrase">让智能体在协作与反馈中改进。</span></h1>
-      <p>研究上聚焦 OPD 与强化学习，并按方法脉络精读相关论文；工程上做过视网膜 OCT 积液分割与人脸识别远程打卡。</p>
+      <p>关注多模态学习、多智能体系统与强化学习。</p>
+    </div>
+
+    <div class="intro-wave-band" aria-hidden="true">
+      <canvas id="intro-waves" width="960" height="144"></canvas>
     </div>
 
     <section class="research" id="research" aria-label="研究方向图谱">
@@ -80,7 +84,6 @@ layout: null
             <h2>OPD 与强化学习</h2>
             <div class="research-translation" lang="en">OPD · Reinforcement learning</div>
             <p>智能体在与环境的反馈回路中改进策略。</p>
-            <div class="research-related"><a href="#opd">查看 OPD 文献图谱</a></div>
           </div>
         </article>
       </div>
@@ -113,43 +116,45 @@ layout: null
             <a class="accent-link" href="https://github.com/NoLimit112172/OCT-Retinal-Fluid-Segmentation#实验结果">实验结果 <span aria-hidden="true">↗</span></a>
           </p>
         </div>
-        <figure class="oct-diagram" aria-label="OCT 积液与掩膜示意图">
-          <div aria-hidden="true">
-            <span class="retina-layer retina-layer--one"></span>
-            <span class="retina-layer retina-layer--two"></span>
-            <span class="retina-layer retina-layer--three"></span>
-            <span class="retina-layer retina-layer--four"></span>
-            <span class="retina-layer retina-layer--five"></span>
-            <span class="retina-fluid retina-fluid--one"></span>
-            <span class="retina-fluid retina-fluid--two"></span>
-            <span class="retina-fluid retina-fluid--three"></span>
-          </div>
-          <figcaption>示意图，非模型输出</figcaption>
-        </figure>
+        <div class="oct-visual">
+          <input class="oct-toggle-input" id="oct-mask-toggle" type="checkbox" aria-controls="oct-schematic" checked>
+          <label class="oct-toggle" for="oct-mask-toggle">
+            <span class="oct-toggle-track" aria-hidden="true"></span>
+            显示掩膜
+          </label>
+          <figure class="oct-diagram" id="oct-schematic" aria-label="OCT 积液与掩膜示意图">
+            <div aria-hidden="true">
+              <span class="retina-layer retina-layer--one"></span>
+              <span class="retina-layer retina-layer--two"></span>
+              <span class="retina-layer retina-layer--three"></span>
+              <span class="retina-layer retina-layer--four"></span>
+              <span class="retina-layer retina-layer--five"></span>
+              <span class="retina-fluid retina-fluid--one"></span>
+              <span class="retina-fluid retina-fluid--two"></span>
+              <span class="retina-fluid retina-fluid--three"></span>
+              <span class="retina-fluid retina-fluid--one retina-mask"></span>
+              <span class="retina-fluid retina-fluid--two retina-mask"></span>
+              <span class="retina-fluid retina-fluid--three retina-mask"></span>
+            </div>
+            <figcaption>示意图，非模型输出</figcaption>
+          </figure>
+        </div>
       </article>
 
-      <div class="project-pair">
-        <article class="project">
-          <h3>人脸识别远程打卡系统</h3>
-          <p class="project-kind">应用系统</p>
-          <p class="project-summary">面向远程考勤，用人脸完成身份核验并保存打卡记录。识别部分比较了 EigenFace 与 CosFace 中的 LMCL（大间隔余弦损失）。</p>
-          <dl class="project-facts">
-            <div><dt>界面</dt><dd>PyQt5</dd></div>
-            <div><dt>图像处理</dt><dd>OpenCV</dd></div>
-            <div><dt>数据存储</dt><dd>openGauss</dd></div>
-          </dl>
-        </article>
-        <article class="project" id="opd">
-          <h3>OPD 文献精读与方法图谱</h3>
-          <p class="project-kind">文献研究</p>
-          <p class="project-summary">逐篇按研究问题、训练机制和实验结论整理 OPD 相关论文，再横向比较各方法的异同与演进关系，汇总成方法图谱。</p>
-          <dl class="project-facts">
-            <div><dt>方向</dt><dd><ul class="project-tags"><li>OPD</li><li>强化学习</li></ul></dd></div>
-            <div><dt>梳理维度</dt><dd>研究问题 · 训练机制 · 实验结论</dd></div>
-          </dl>
-          <p class="project-links"><a class="accent-link" href="#research">对应研究方向 <span aria-hidden="true">↑</span></a></p>
-        </article>
-      </div>
+      <article class="project project--public" id="mecoffe">
+        <div>
+          <h3>MeCoffe 校园互动沙盘</h3>
+          <p class="project-kind">交互式可视化</p>
+          <p class="project-summary">用公开的合成数据搭建校园沙盘，可以查看人物在校园里的移动、彼此之间的关注网络，并回放 30 天的行为记录。</p>
+        </div>
+        <div>
+          <p class="project-links">
+            <a class="accent-link" href="https://nolimit112172.github.io/mecoffe-demo/">在线演示 <span aria-hidden="true">↗</span></a>
+            <a class="accent-link" href="https://github.com/NoLimit112172/mecoffe-demo">演示源码 <span aria-hidden="true">↗</span></a>
+            <a class="accent-link" href="https://github.com/NoLimit112172/mecoffe-scene">场景源码 <span aria-hidden="true">↗</span></a>
+          </p>
+        </div>
+      </article>
     </section>
 
     <section class="education-timeline" id="education" aria-labelledby="education-heading">
@@ -206,5 +211,6 @@ layout: null
       </nav>
     </div>
   </footer>
+  <script src="waves.js" defer></script>
 </body>
 </html>
