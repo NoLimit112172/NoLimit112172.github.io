@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -14,7 +17,7 @@
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="wrap site-header" id="about">
     <div class="identity">
-      <img class="portrait" src="avatar.jpg" alt="吴贤的照片" width="84" height="84">
+      <img class="portrait" src="avatar.jpg" alt="吴贤的照片" width="76" height="76">
       <div>
         <p class="identity-name">吴贤 <span lang="en">Wu Xian</span></p>
         <p class="identity-affiliation">中国科学技术大学 · 电子信息硕士</p>
@@ -31,8 +34,8 @@
 
   <main id="main" tabindex="-1">
     <div class="wrap intro">
-      <h1>让模型读懂多种模态，让智能体在协作与反馈中改进。</h1>
-      <p>围绕 OPD 与强化学习开展研究，也做 OCT 积液分割、远程打卡等落地系统。</p>
+      <h1><span class="phrase">让模型读懂多种模态，</span><span class="phrase">让智能体在协作与反馈中改进。</span></h1>
+      <p>研究上聚焦 OPD 与强化学习，并按方法脉络精读相关论文；工程上做过视网膜 OCT 积液分割与人脸识别远程打卡。</p>
     </div>
 
     <section class="research" id="research" aria-label="研究方向图谱">
@@ -43,9 +46,11 @@
             <div class="modal-plane"></div>
             <div class="modal-plane"></div>
           </div>
-          <h2>多模态学习</h2>
-          <div class="research-translation" lang="en">Multimodal learning</div>
-          <p>让模型同时利用来自不同来源、不同形式的信息。</p>
+          <div class="research-copy">
+            <h2>多模态学习</h2>
+            <div class="research-translation" lang="en">Multimodal learning</div>
+            <p>让模型同时利用来自不同来源、不同形式的信息。</p>
+          </div>
         </article>
         <article class="research-topic">
           <div class="research-graphic" aria-hidden="true">
@@ -58,9 +63,11 @@
               <span class="agent-node agent-node--bottom"></span>
             </div>
           </div>
-          <h2>多智能体系统</h2>
-          <div class="research-translation" lang="en">Multi-agent systems</div>
-          <p>多个智能体之间的分工、交互与协作。</p>
+          <div class="research-copy">
+            <h2>多智能体系统</h2>
+            <div class="research-translation" lang="en">Multi-agent systems</div>
+            <p>多个智能体之间的分工、交互与协作。</p>
+          </div>
         </article>
         <article class="research-topic">
           <div class="research-graphic" aria-hidden="true">
@@ -69,59 +76,80 @@
               <span class="policy-label">OPD<br>RL</span>
             </div>
           </div>
-          <h2>OPD 与强化学习</h2>
-          <div class="research-translation" lang="en">OPD · Reinforcement learning</div>
-          <p>智能体在与环境的反馈回路中改进策略。</p>
-          <div class="research-related">相关：<a href="#opd">OPD 文献精读与方法图谱</a></div>
+          <div class="research-copy">
+            <h2>OPD 与强化学习</h2>
+            <div class="research-translation" lang="en">OPD · Reinforcement learning</div>
+            <p>智能体在与环境的反馈回路中改进策略。</p>
+            <div class="research-related"><a href="#opd">查看 OPD 文献图谱</a></div>
+          </div>
         </article>
       </div>
     </section>
 
     <section class="wrap projects" id="projects" aria-labelledby="projects-heading">
       <h2 id="projects-heading">项目</h2>
-      <article class="project">
+
+      <article class="project project--feature">
         <div>
           <h3>视网膜 OCT 积液分割</h3>
           <p class="project-kind">医学图像分割</p>
-        </div>
-        <div>
-          <p>在视网膜 OCT 图像上比较 U-Net 系列模型的积液分割效果，并通过桌面端程序展示分割掩膜。</p>
-          <figure class="oct-diagram" aria-label="OCT 积液与掩膜示意图">
-            <div aria-hidden="true">
-              <span class="retina-layer retina-layer--one"></span>
-              <span class="retina-layer retina-layer--two"></span>
-              <span class="retina-layer retina-layer--three"></span>
-              <span class="retina-layer retina-layer--four"></span>
-              <span class="retina-layer retina-layer--five"></span>
-              <span class="retina-fluid retina-fluid--one"></span>
-              <span class="retina-fluid retina-fluid--two"></span>
-              <span class="retina-fluid retina-fluid--three"></span>
+          <p class="project-summary">比较多种模型在视网膜 OCT 积液分割上的表现。配套桌面工具支持运行推理，并将预测掩膜叠加到原图上查看。</p>
+          <dl class="project-facts">
+            <div>
+              <dt>对比模型</dt>
+              <dd><ul class="project-tags"><li>U-Net</li><li>Attention U-Net</li><li>nnU-Net 等</li></ul></dd>
             </div>
-            <figcaption>示意图，非模型输出</figcaption>
-          </figure>
+            <div>
+              <dt>桌面工具</dt>
+              <dd>模型推理 · 预测掩膜叠加显示</dd>
+            </div>
+          </dl>
+          <div class="project-result">
+            <strong>0.9016</strong>
+            <span>整图 Dice，<span class="unbroken">nnU-Net + SDA/SASC</span><br>仓库 README 记录的统一测试集结果</span>
+          </div>
+          <p class="project-links">
+            <a class="accent-link" href="https://github.com/NoLimit112172/OCT-Retinal-Fluid-Segmentation">查看源码 <span aria-hidden="true">↗</span></a>
+            <a class="accent-link" href="https://github.com/NoLimit112172/OCT-Retinal-Fluid-Segmentation#实验结果">实验结果 <span aria-hidden="true">↗</span></a>
+          </p>
         </div>
-        <div>
-          <ul class="project-tags"><li>U-Net 系列</li><li>OCT</li><li>桌面端展示</li></ul>
-          <a class="accent-link" href="https://github.com/NoLimit112172/OCT-Retinal-Fluid-Segmentation">查看源码 <span aria-hidden="true">↗</span></a>
-          <a class="accent-link" href="https://github.com/NoLimit112172/OCT-Retinal-Fluid-Segmentation#实验结果">实验结果 <span aria-hidden="true">↗</span></a>
-        </div>
+        <figure class="oct-diagram" aria-label="OCT 积液与掩膜示意图">
+          <div aria-hidden="true">
+            <span class="retina-layer retina-layer--one"></span>
+            <span class="retina-layer retina-layer--two"></span>
+            <span class="retina-layer retina-layer--three"></span>
+            <span class="retina-layer retina-layer--four"></span>
+            <span class="retina-layer retina-layer--five"></span>
+            <span class="retina-fluid retina-fluid--one"></span>
+            <span class="retina-fluid retina-fluid--two"></span>
+            <span class="retina-fluid retina-fluid--three"></span>
+          </div>
+          <figcaption>示意图，非模型输出</figcaption>
+        </figure>
       </article>
-      <article class="project">
-        <div>
+
+      <div class="project-pair">
+        <article class="project">
           <h3>人脸识别远程打卡系统</h3>
           <p class="project-kind">应用系统</p>
-        </div>
-        <p>用人脸识别完成远程打卡：界面基于 PyQt5，图像处理使用 OpenCV，数据存储在 openGauss。</p>
-        <ul class="project-tags"><li>PyQt5</li><li>OpenCV</li><li>openGauss</li></ul>
-      </article>
-      <article class="project" id="opd">
-        <div>
+          <p class="project-summary">面向远程考勤，用人脸完成身份核验并保存打卡记录。识别部分比较了 EigenFace 与 CosFace 中的 LMCL（大间隔余弦损失）。</p>
+          <dl class="project-facts">
+            <div><dt>界面</dt><dd>PyQt5</dd></div>
+            <div><dt>图像处理</dt><dd>OpenCV</dd></div>
+            <div><dt>数据存储</dt><dd>openGauss</dd></div>
+          </dl>
+        </article>
+        <article class="project" id="opd">
           <h3>OPD 文献精读与方法图谱</h3>
           <p class="project-kind">文献研究</p>
-        </div>
-        <p>精读 OPD 相关文献，并把各方法之间的关系整理成方法图谱。</p>
-        <ul class="project-tags"><li>OPD</li><li>强化学习</li></ul>
-      </article>
+          <p class="project-summary">逐篇按研究问题、训练机制和实验结论整理 OPD 相关论文，再横向比较各方法的异同与演进关系，汇总成方法图谱。</p>
+          <dl class="project-facts">
+            <div><dt>方向</dt><dd><ul class="project-tags"><li>OPD</li><li>强化学习</li></ul></dd></div>
+            <div><dt>梳理维度</dt><dd>研究问题 · 训练机制 · 实验结论</dd></div>
+          </dl>
+          <p class="project-links"><a class="accent-link" href="#research">对应研究方向 <span aria-hidden="true">↑</span></a></p>
+        </article>
+      </div>
     </section>
 
     <section class="education-timeline" id="education" aria-labelledby="education-heading">
@@ -167,7 +195,10 @@
 
   <footer class="site-footer" id="contact">
     <div class="wrap">
-      <span>吴贤 <span lang="en">Wu Xian</span></span>
+      <div class="site-footer__meta">
+        <span>吴贤 <span lang="en">Wu Xian</span></span>
+        <span class="site-updated">最后更新 <time id="site-last-updated" datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: '%Y-%m-%d' }}</time></span>
+      </div>
       <nav aria-label="联系方式">
         <a href="https://github.com/NoLimit112172">GitHub</a>
         <a href="mailto:wuxiann1212@gmail.com">邮箱</a>
