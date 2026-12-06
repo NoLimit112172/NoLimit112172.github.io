@@ -1,0 +1,27 @@
+首屏背景照片 / Hero background photo
+=====================================
+
+文件 Files
+  images/hero-campus-1600.avif, images/hero-campus-1600.webp
+  images/hero-campus-800.avif,  images/hero-campus-800.webp
+
+来源 Source
+  Wikimedia Commons: "Henry Angus Building - University of British Columbia Vancouver - DSC07663.jpg"
+  https://commons.wikimedia.org/wiki/File:Henry_Angus_Building_-_University_of_British_Columbia_Vancouver_-_DSC07663.jpg
+  作者 Author: Daderot (Own work, 2015-06-21)
+
+许可 License
+  CC0 1.0 Universal Public Domain Dedication
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+处理 Processing
+  从 3840 px 版本裁去大部分草地，缩放到 1600 / 800 px，
+  高斯模糊（半径 12 / 6 px）、饱和度 0.6、对比度 0.86、提亮暗部，
+  叠加 30% 淡紫色 (#cebeec)，再导出为 AVIF 与 WebP。
+  Cropped (most of the lawn removed), resized, Gaussian-blurred,
+  desaturated, shadows lifted and blended with 30 % pale lavender,
+  then exported as AVIF and WebP.
+
+网页上仅作为虚化的装饰背景，不代表任何特定学校。
+On the page it is only a blurred decorative backdrop and is not
+presented as any particular school.

@@ -66,6 +66,102 @@ img { display: block; max-width: 100%; }
 
 .skip-link:focus { transform: translateY(0); }
 
+/* ---------- 首屏虚化背景 ---------- */
+
+/* 绝对定位在页首、位于正文之下（z-index: -1），高度由 motion.js 对齐到波浪带底边；
+   研究区的实底会盖住无脚本时可能多出的部分。整层不接收指针事件。 */
+.hero-backdrop {
+  --veil-top: rgb(253 251 255 / .58);
+  --veil-mid: rgb(249 245 253 / .5);
+  --veil-low: rgb(242 235 250 / .22);
+  --veil-side: rgb(255 255 255 / .34);
+  --hero-light: rgb(255 253 255 / .78);
+  --hero-light-edge: rgb(232 216 252 / .32);
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--hero-height, 40rem);
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--accent-surface);
+}
+
+.hero-backdrop__layer,
+.hero-backdrop__veil {
+  position: absolute;
+  inset: 0;
+}
+
+/* 留出 28px 出血，视差位移时不会露出边缘 */
+.hero-backdrop__layer { inset: -28px; will-change: transform; }
+
+.hero-backdrop__photo {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+
+.hero-backdrop__veil {
+  background:
+    linear-gradient(100deg, var(--veil-side), transparent 58%),
+    linear-gradient(to bottom, var(--veil-top), var(--veil-mid) 52%, var(--veil-low) 80%, transparent);
+}
+
+/* 一束很淡的光：静止时停在右上方，鼠标在首屏移动时跟随 */
+.hero-backdrop__light {
+  position: absolute;
+  top: 36%;
+  left: 70%;
+  width: 720px;
+  height: 720px;
+  margin: -360px 0 0 -360px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--hero-light), var(--hero-light-edge) 46%, transparent);
+  opacity: .5;
+  will-change: transform, opacity;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero-backdrop {
+    --veil-top: rgb(28 25 32 / .82);
+    --veil-mid: rgb(30 24 38 / .76);
+    --veil-low: rgb(41 32 51 / .46);
+    --veil-side: rgb(28 25 32 / .42);
+    --hero-light: rgb(214 186 245 / .2);
+    --hero-light-edge: rgb(150 112 196 / .12);
+    background: var(--paper);
+  }
+
+  .portrait { box-shadow: 0 0 0 1px var(--accent-rule), 0 0 0 4px rgb(203 166 242 / .18); }
+}
+
+/* 首屏内的次要文字比正文区略深（深色模式下略亮），以抵消照片明暗起伏 */
+.site-header, .intro { --muted: #443e4a; }
+
+.intro h1, .intro p, .identity-name, .identity-affiliation {
+  text-shadow: 0 0 18px rgb(255 255 255 / .5);
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-header, .intro { --muted: #ddd5e2; }
+  .intro h1, .intro p, .identity-name, .identity-affiliation { text-shadow: 0 0 18px rgb(28 25 32 / .6); }
+}
+
+@media (max-width: 760px) {
+  /* 窄屏上文字几乎铺满首屏，蒙层整体加厚，照片仍从文字间隙和波浪上方透出 */
+  .hero-backdrop { --veil-mid: rgb(249 245 253 / .58); --veil-low: rgb(244 238 251 / .4); }
+  .hero-backdrop__photo { object-position: 42% 40%; }
+  .hero-backdrop__light { top: 30%; left: 78%; width: 520px; height: 520px; margin: -260px 0 0 -260px; }
+}
+
+@media (max-width: 760px) and (prefers-color-scheme: dark) {
+  .hero-backdrop { --veil-mid: rgb(30 24 38 / .82); --veil-low: rgb(41 32 51 / .62); }
+}
+
 /* ---------- 页头 ---------- */
 
 .site-header, .identity, .site-nav {
@@ -90,7 +186,7 @@ img { display: block; max-width: 100%; }
   object-fit: cover;
   object-position: 50% 22%;
   background: var(--graph-background);
-  box-shadow: 0 0 0 1px var(--accent-rule);
+  box-shadow: 0 0 0 1px var(--accent-rule), 0 0 0 4px rgb(255 255 255 / .45);
 }
 
 .identity-name { font-size: 24px; font-weight: 700; line-height: 1.25; }
@@ -152,6 +248,9 @@ img { display: block; max-width: 100%; }
 
 .research-topic {
   position: relative;
+  isolation: isolate;
+  overflow: clip;
+  perspective: 720px;
   display: flex;
   flex-direction: column;
   padding: 20px 22px 22px;
@@ -160,6 +259,35 @@ img { display: block; max-width: 100%; }
 }
 
 .research-graphic { position: relative; height: 150px; margin-bottom: 16px; }
+
+/* ---- 研究卡片的指针反馈：卡内局部高光 + 图形随指针倾斜、分层错开（由 motion.js 写入变量） ---- */
+
+.research-topic::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 28%, transparent), color-mix(in srgb, var(--accent) 9%, transparent) 55%, transparent);
+  opacity: var(--spot, 0);
+  transform: translate(var(--spot-x, 50%), var(--spot-y, 50%));
+  pointer-events: none;
+}
+
+.research-graphic {
+  rotate: var(--graphic-rotate, none);
+  translate: calc(var(--tilt-x, 0) * 5px) calc(var(--tilt-y, 0) * 4px);
+}
+
+.modal-plane:nth-child(1) { translate: calc(var(--tilt-x, 0) * -7px) calc(var(--tilt-y, 0) * -5px); }
+.modal-plane:nth-child(2) { translate: calc(var(--tilt-x, 0) * 2px) calc(var(--tilt-y, 0) * 1px); }
+.modal-plane:nth-child(3) { translate: calc(var(--tilt-x, 0) * 11px) calc(var(--tilt-y, 0) * 8px); }
+.agent-node--right { translate: calc(var(--tilt-x, 0) * 2px) calc(var(--tilt-y, 0) * 2px); }
+.policy-label { translate: calc(var(--tilt-x, 0) * 7px) calc(var(--tilt-y, 0) * 6px); }
 .research-copy { display: flex; flex: 1; flex-direction: column; }
 .research-topic h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
 .research-translation { margin-top: 2px; color: var(--muted); font-size: 14px; }
@@ -831,7 +959,7 @@ img { display: block; max-width: 100%; }
   --wave-mist: rgb(236 228 245 / .94);
   height: clamp(122px, 12vw, 176px);
   margin-top: clamp(16px, 2.4vw, 32px);
-  background: var(--paper);
+  background: transparent;
 }
 
 .intro-wave-band canvas {
@@ -994,4 +1122,10 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: no-preference) {
   .oct-visual .retina-mask { transition: opacity .2s ease; }
   .oct-toggle-track::after { transition: transform .2s ease; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-backdrop__layer, .hero-backdrop__light { transform: none !important; will-change: auto; }
+  .research-topic::before { display: none; }
+  .research-graphic, .modal-plane, .agent-node--right, .policy-label { rotate: none; translate: none; }
 }
