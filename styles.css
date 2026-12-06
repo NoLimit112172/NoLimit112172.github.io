@@ -404,6 +404,8 @@ img { display: block; max-width: 100%; }
 /* ---------- 教育 ---------- */
 
 .education-timeline {
+  --edu-ease: cubic-bezier(.22, .8, .24, 1);
+  --edu-glide: 460ms;
   padding-block: clamp(44px, 6vw, 84px);
   color: var(--ink);
   background: var(--accent-surface);
@@ -415,9 +417,23 @@ img { display: block; max-width: 100%; }
   letter-spacing: -.02em;
 }
 
-.education-timeline__track { margin-top: 8px; }
+.education-timeline :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* ---- 轨道：年份刻度 ---- */
+
+.education-timeline__track {
+  position: relative;
+  isolation: isolate;
+  margin-top: 8px;
+}
 
 .education-timeline__scale {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   padding-bottom: 6px;
@@ -434,33 +450,130 @@ img { display: block; max-width: 100%; }
   background: none;
   font: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .education-timeline__year {
   position: relative;
+  min-width: 0;
   min-height: 44px;
   text-align: start;
+  transition: color .25s ease, transform .16s ease;
 }
 
-.education-timeline__year[aria-pressed="true"] {
-  color: var(--accent);
-  font-weight: 700;
-}
+.education-timeline__year[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+.education-timeline__year:active { transform: translateY(1px) scale(.97); }
 
-.education-timeline__year[aria-pressed="true"]::after {
-  position: absolute;
-  inset: auto auto -8px 0;
-  width: 28px;
-  height: 3px;
-  background: currentColor;
+/* 悬停时在刻度线上预示落点的小空心环 */
+.education-timeline__year::before {
   content: "";
+  position: absolute;
+  left: -5px;
+  bottom: -12px;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--accent-surface);
+  opacity: 0;
+  transform: scale(.5);
+  transition: opacity .2s ease, transform .25s var(--edu-ease);
+  pointer-events: none;
 }
+
+/* ---- 定位珠与纵向引线（由脚本生成，无 JS 时不存在） ---- */
+
+.education-timeline__cursor, .education-timeline__bead {
+  position: absolute;
+  left: var(--year-position, 0%);
+  width: 0;
+  pointer-events: none;
+  transition: left var(--edu-glide) var(--edu-ease), opacity .28s ease;
+}
+
+.education-timeline__cursor {
+  z-index: 0;
+  top: var(--edu-rail-y, 44px);
+  bottom: 0;
+  opacity: 0;
+}
+
+.education-timeline__cursor::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -.5px;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--accent) 40%, transparent) 75%, transparent);
+}
+
+.education-timeline__pulse {
+  position: absolute;
+  top: 0;
+  left: -1.5px;
+  width: 3px;
+  height: 40px;
+  border-radius: 2px;
+  background: linear-gradient(to top, transparent, var(--accent) 45%, transparent);
+  opacity: 0;
+}
+
+.education-timeline__bead { z-index: 3; top: var(--edu-rail-y, 44px); height: 0; }
+
+.education-timeline__bead-halo {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 42%, transparent), transparent 68%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.education-timeline__bead-dot {
+  position: absolute;
+  top: -7px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .22s ease, transform .34s var(--edu-ease);
+}
+
+.education-timeline__bead-shape {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-surface), 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.education-timeline__track[data-year-selected] .education-timeline__cursor { opacity: .85; }
+.education-timeline__track[data-year-selected] .education-timeline__bead-halo { opacity: .35; }
+.education-timeline__track[data-year-selected] .education-timeline__bead-dot { opacity: 1; transform: none; }
+.education-timeline__track[data-year-selected] .education-timeline__year::before { display: none; }
+
+/* ---- 状态行 ---- */
 
 .education-timeline__status {
-  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 1.6em;
+  margin-top: 17px;
+  padding-inline-end: 8px;
   color: var(--muted);
+  background: var(--accent-surface);
   font-size: 14px;
 }
+
+/* ---- 院校行 ---- */
 
 .education-timeline__row {
   display: grid;
@@ -471,24 +584,9 @@ img { display: block; max-width: 100%; }
   border-bottom: 1px solid var(--accent-rule);
 }
 
-.education-timeline__lane {
-  position: relative;
-  grid-column: 1 / -1;
-}
+.education-timeline__lane { position: relative; z-index: 1; grid-column: 1 / -1; }
 
-.education-timeline__track[data-year-selected] .education-timeline__lane::before {
-  position: absolute;
-  inset: 0 auto 0 var(--year-position);
-  border-inline-start: 1px dashed var(--accent);
-  opacity: .65;
-  pointer-events: none;
-  content: "";
-}
-
-.education-timeline__bar {
-  display: grid;
-  align-items: center;
-}
+.education-timeline__bar { display: grid; align-items: center; }
 
 .education-timeline__bar::before {
   grid-area: 1 / 1;
@@ -497,6 +595,7 @@ img { display: block; max-width: 100%; }
   background: var(--period-fill, var(--accent));
   pointer-events: none;
   content: "";
+  transition: height .3s var(--edu-ease), opacity .3s ease;
 }
 
 .education-timeline__bar--current {
@@ -514,23 +613,49 @@ img { display: block; max-width: 100%; }
   border-radius: 3px;
 }
 
-.education-timeline__row:is([data-highlighted], :focus-within, :has(details[open])) .education-timeline__bar::before {
-  height: 20px;
+.education-timeline__row:is([data-highlighted], :focus-within, :has(details[open])) .education-timeline__bar::before { height: 20px; }
+.education-timeline__track[data-year-selected] .education-timeline__row:not([data-highlighted]) .education-timeline__bar::before { opacity: .38; }
+.education-timeline__track[data-year-selected] .education-timeline__row:focus-within .education-timeline__bar::before { opacity: 1; }
+
+/* 轨道上的对应节点：与定位珠同速横移，命中年份时亮起 */
+.education-timeline__node {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: var(--year-position, 0%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-surface);
+  opacity: 0;
+  transform: scale(.3);
+  pointer-events: none;
+  transition:
+    left var(--edu-glide) var(--edu-ease),
+    opacity .22s ease var(--node-delay, 0s),
+    transform .36s var(--edu-ease) var(--node-delay, 0s),
+    box-shadow .45s ease var(--node-delay, 0s);
 }
 
-.education-timeline__row[data-highlighted] h3 a { color: var(--accent); }
-
-.education-timeline :is(button, summary):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 3px;
+.education-timeline__row[data-highlighted] .education-timeline__node {
+  opacity: 1;
+  transform: none;
+  box-shadow: 0 0 0 3px var(--accent-surface), 0 0 0 7px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 .education-timeline__school {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   align-items: center;
   gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  padding-inline-end: 8px;
+  background: var(--accent-surface);
 }
 
 .education-timeline__logo {
@@ -540,10 +665,11 @@ img { display: block; max-width: 100%; }
   border-radius: 50%;
   object-fit: contain;
   background: #fff;
+  transition: box-shadow .3s ease;
 }
 
 .education-timeline__logo-link { display: block; border-radius: 50%; }
-.education-timeline__logo-link:hover .education-timeline__logo { box-shadow: 0 0 0 2px var(--accent); }
+.education-timeline__row[data-highlighted] .education-timeline__logo { box-shadow: 0 0 0 2px var(--accent); }
 
 .education-timeline__row h3 {
   font-size: 20px;
@@ -553,12 +679,15 @@ img { display: block; max-width: 100%; }
   letter-spacing: .02em;
 }
 
-.education-timeline__row h3 a { text-decoration: none; }
+.education-timeline__row h3 a { text-decoration: none; transition: color .3s ease; }
 .education-timeline__row h3 a:hover { color: var(--accent); text-decoration: underline; }
+.education-timeline__row[data-highlighted] h3 a { color: var(--accent); }
 .education-timeline__row p { color: var(--muted); font-size: 15px; }
 .education-timeline__years { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-.education-timeline__details { min-width: 0; }
+/* ---- 院校详情 ---- */
+
+.education-timeline__details { position: relative; z-index: 1; min-width: 0; }
 
 .education-timeline__details summary {
   display: flex;
@@ -570,9 +699,12 @@ img { display: block; max-width: 100%; }
   border: 1px solid var(--accent-rule);
   border-radius: 3px;
   color: var(--accent);
+  background: var(--accent-surface);
   font-size: 14px;
   cursor: pointer;
   list-style: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color .2s ease;
 }
 
 .education-timeline__details summary::-webkit-details-marker { display: none; }
@@ -584,26 +716,40 @@ img { display: block; max-width: 100%; }
   border: solid currentColor;
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
+  transition: transform .3s var(--edu-ease);
   content: "";
 }
 
-.education-timeline__details[open] summary::after { transform: translateY(3px) rotate(225deg); }
-.education-timeline__details-body { padding-block: 8px 2px; overflow-wrap: anywhere; }
+.education-timeline__details[open]:not([data-closing]) summary::after { transform: translateY(3px) rotate(225deg); }
+
+.education-timeline__details-body {
+  width: fit-content;
+  max-width: 100%;
+  background: var(--accent-surface);
+  overflow-wrap: anywhere;
+}
+
+.education-timeline__details-content { padding: 8px 8px 2px 0; }
+.education-timeline__details-body[data-animating] { overflow: hidden; }
 .education-timeline__details-body .accent-link { display: inline-block; padding-block: 8px; font-size: 14px; }
 
 @media (hover: hover) {
   .education-timeline__year:hover { color: var(--accent); }
+  .education-timeline__year:hover::before { opacity: .75; transform: none; }
   .education-timeline__row:hover .education-timeline__bar::before { height: 20px; }
+  .education-timeline__track[data-year-selected] .education-timeline__row:hover .education-timeline__bar::before { opacity: 1; }
   .education-timeline__details summary:hover { border-color: var(--accent); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .education-timeline__bar::before { transition: height .18s ease; }
+  .education-timeline__logo-link:hover .education-timeline__logo { box-shadow: 0 0 0 2px var(--accent); }
 }
 
 @media (max-width: 540px) {
   .education-timeline__row { grid-template-columns: minmax(0, 1fr); }
   .education-timeline__details { margin-inline-start: 58px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #education *, #education *::before, #education *::after { transition: none; }
+  .education-timeline__year:active { transform: none; }
 }
 
 /* ---------- 页脚 ---------- */
