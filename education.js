@@ -8,8 +8,7 @@
   const labels = [...scale.querySelectorAll("span")];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const still = () => reduceMotion.matches || !Element.prototype.animate;
-  const instructions = "选择年份定位院校，点击时间条展开详情。";
-  const easing = getComputedStyle(track).getPropertyValue("--edu-ease").trim() || "ease-out";
+  const instructions = "选择年份定位院校。";
   const effects = new WeakMap();
 
   const make = (tag, cls) => {
@@ -158,73 +157,6 @@
     button.addEventListener("click", () => selectYear(button, index));
     label.replaceWith(button);
   });
-
-  /* ---- 院校详情：高度与内容连贯开合，可从当前帧反向 ---- */
-  for (const row of rows) {
-    const bar = row.querySelector(".education-timeline__bar-button");
-    const details = row.querySelector(".education-timeline__details");
-    const summary = details.querySelector("summary");
-    const body = details.querySelector(".education-timeline__details-body");
-    const content = body.firstElementChild;
-    let anim = null;
-
-    const isOpen = () => details.open && !details.hasAttribute("data-closing");
-    const syncExpanded = () => bar.setAttribute("aria-expanded", String(isOpen()));
-
-    const finish = () => {
-      const finished = anim;
-      anim = null;
-      body.removeAttribute("data-animating");
-      if (details.hasAttribute("data-closing")) {
-        details.removeAttribute("data-closing");
-        details.open = false;
-      }
-      finished.cancel();
-      syncExpanded();
-    };
-
-    const setOpen = (open) => {
-      body.inert = !open;
-      if (still()) {
-        anim?.cancel();
-        anim = null;
-        body.removeAttribute("data-animating");
-        details.removeAttribute("data-closing");
-        details.open = open;
-        syncExpanded();
-        return;
-      }
-      // 先读出当前这一帧的高度与透明度，再改变方向
-      const rendered = details.open;
-      const fromHeight = rendered ? body.getBoundingClientRect().height : 0;
-      const fromOpacity = rendered ? Number(getComputedStyle(body).opacity) : 0;
-      if (anim) { anim.onfinish = null; anim.cancel(); }
-
-      details.toggleAttribute("data-closing", !open);
-      if (!rendered) details.open = true;
-      syncExpanded();
-
-      const toHeight = open ? content.getBoundingClientRect().height : 0;
-      body.setAttribute("data-animating", "");
-      const distance = Math.abs(toHeight - fromHeight);
-      anim = body.animate(
-        [
-          { height: `${fromHeight}px`, opacity: fromOpacity },
-          { height: `${toHeight}px`, opacity: open ? 1 : 0 }
-        ],
-        { duration: Math.max(160, Math.min(340, distance * 3.2)), easing, fill: "both" }
-      );
-      anim.onfinish = finish;
-    };
-
-    bar.hidden = false;
-    bar.addEventListener("click", () => setOpen(!isOpen()));
-    summary.addEventListener("click", (event) => {
-      event.preventDefault();
-      setOpen(!isOpen());
-    });
-    details.addEventListener("toggle", syncExpanded);
-  }
 
   reduceMotion.addEventListener("change", () => {
     if (reduceMotion.matches) track.getAnimations?.({ subtree: true }).forEach((animation) => animation.finish());

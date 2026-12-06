@@ -545,7 +545,7 @@ img { display: block; max-width: 100%; }
   letter-spacing: -.02em;
 }
 
-.education-timeline :is(a, button, summary):focus-visible {
+.education-timeline :is(a, button):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 3px;
@@ -571,7 +571,7 @@ img { display: block; max-width: 100%; }
   font-variant-numeric: tabular-nums;
 }
 
-.education-timeline__year, .education-timeline__bar-button {
+.education-timeline__year {
   padding: 0;
   border: 0;
   color: inherit;
@@ -705,7 +705,7 @@ img { display: block; max-width: 100%; }
 
 .education-timeline__row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 8px 24px;
   padding: 14px 0 16px;
@@ -714,7 +714,7 @@ img { display: block; max-width: 100%; }
 
 .education-timeline__lane { position: relative; z-index: 1; grid-column: 1 / -1; }
 
-.education-timeline__bar { display: grid; align-items: center; }
+.education-timeline__bar { display: grid; align-items: center; min-height: 44px; }
 
 .education-timeline__bar::before {
   grid-area: 1 / 1;
@@ -734,14 +734,7 @@ img { display: block; max-width: 100%; }
 
 .education-timeline__bar--past { width: calc(100% * 4 / 6); }
 
-.education-timeline__bar-button {
-  grid-area: 1 / 1;
-  min-width: 0;
-  min-height: 44px;
-  border-radius: 3px;
-}
-
-.education-timeline__row:is([data-highlighted], :focus-within, :has(details[open])) .education-timeline__bar::before { height: 20px; }
+.education-timeline__row:is([data-highlighted], :focus-within) .education-timeline__bar::before { height: 20px; }
 .education-timeline__track[data-year-selected] .education-timeline__row:not([data-highlighted]) .education-timeline__bar::before { opacity: .38; }
 .education-timeline__track[data-year-selected] .education-timeline__row:focus-within .education-timeline__bar::before { opacity: 1; }
 
@@ -813,66 +806,12 @@ img { display: block; max-width: 100%; }
 .education-timeline__row p { color: var(--muted); font-size: 15px; }
 .education-timeline__years { white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-/* ---- 院校详情 ---- */
-
-.education-timeline__details { position: relative; z-index: 1; min-width: 0; }
-
-.education-timeline__details summary {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: fit-content;
-  min-height: 44px;
-  padding-inline: 11px;
-  border: 1px solid var(--accent-rule);
-  border-radius: 3px;
-  color: var(--accent);
-  background: var(--accent-surface);
-  font-size: 14px;
-  cursor: pointer;
-  list-style: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: border-color .2s ease;
-}
-
-.education-timeline__details summary::-webkit-details-marker { display: none; }
-
-.education-timeline__details summary::after {
-  width: 7px;
-  height: 7px;
-  margin-top: -3px;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: rotate(45deg);
-  transition: transform .3s var(--edu-ease);
-  content: "";
-}
-
-.education-timeline__details[open]:not([data-closing]) summary::after { transform: translateY(3px) rotate(225deg); }
-
-.education-timeline__details-body {
-  width: fit-content;
-  max-width: 100%;
-  background: var(--accent-surface);
-  overflow-wrap: anywhere;
-}
-
-.education-timeline__details-content { padding: 8px 8px 2px 0; }
-.education-timeline__details-body[data-animating] { overflow: hidden; }
-.education-timeline__details-body .accent-link { display: inline-block; padding-block: 8px; font-size: 14px; }
-
 @media (hover: hover) {
   .education-timeline__year:hover { color: var(--accent); }
   .education-timeline__year:hover::before { opacity: .75; transform: none; }
   .education-timeline__row:hover .education-timeline__bar::before { height: 20px; }
   .education-timeline__track[data-year-selected] .education-timeline__row:hover .education-timeline__bar::before { opacity: 1; }
-  .education-timeline__details summary:hover { border-color: var(--accent); }
   .education-timeline__logo-link:hover .education-timeline__logo { box-shadow: 0 0 0 2px var(--accent); }
-}
-
-@media (max-width: 540px) {
-  .education-timeline__row { grid-template-columns: minmax(0, 1fr); }
-  .education-timeline__details { margin-inline-start: 58px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
